@@ -1,0 +1,83 @@
+*{
+    margin: 0;
+    height: 100%;
+    
+}
+
+
+#Cabecalho{
+    background-color: aquamarine;
+    height: 10%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-family: Arial, sans-serif;
+}
+
+#empresas{
+    width: 120px;
+    height: 30px;
+    margin-top: 25px;
+    font-weight: 600;
+    font-size: 1.5em;
+    text-align: center;
+    text-decoration: underline;
+
+}
+
+#empresas:hover{
+    color: blue;
+    border-radius: 40%;
+    letter-spacing: 3px;
+    transition: 0.3s;
+
+}
+
+#pessoa{
+    width: 100px;
+    height: 20px;
+    margin-top: 25px;
+    font-weight: 600;
+    font-size: 1.5em
+}
+
+#pessoa:hover{
+    color: blue;
+    border-radius: 40%;
+    letter-spacing: 3px;
+    transition: 0.3s;
+
+
+}
+
+#invisivel{
+    width: 40%;
+}
+
+
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.tabela {
+    border-collapse: collapse; 
+    width: 100%;
+    height: 150px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.tabela td {
+    border: 2px solid black; 
+    padding: 10px;
+    height: 20px;
+}
+
+.tabela th {
+    border: 2px solid black; 
+    background-color: #f2f2f2;
+    font-weight: bold;
+    height: 80px;
+}
