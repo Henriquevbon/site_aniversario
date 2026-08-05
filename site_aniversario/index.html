@@ -1,36 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>aniversarios</title>
-</head>
-<body>
-    <header id="Cabecalho">
-        <a href="index.html" id="empresas">Empresas</a>
-        <a href="pessoa.html" id="pessoa">Pessoa</a>
-        <div id="invisivel"></div>
-        <div id="img1"><img src="WhatsApp_Image_2026-06-22_at_15.41.54-removebg-preview.png" alt=""></div>
-    </header>
-    <table class="tabela">
-        <tr>
-            <th>CNPJ</th>
-            <th>NOME</th>
-            <th>ENDEREÇO</th>
-            <th>TELEFONE</th>
-            <th>DATA DE FUNDAÇÃO</th>
-            <th>ID EMPRESA</th>
-        </tr>
-        <tr>
-            <td>Real time</td>
-            <td>Real time</td>
-            <td>Real time</td>
-            <td>Real time</td>
-            <td>Real time</td>
-            <td>Real time</td>
 
-        </tr>
-  </table>
+    <link rel="stylesheet" href="style.css">
+
+    <title>Empresas</title>
+
+</head>
+
+<body>
+
+<header id="Cabecalho">
+
+    <a href="index.html" id="empresas">Empresas</a>
+
+    <a href="pessoa.html" id="pessoa">Pessoa</a>
+
+    <div id="invisivel"></div>
+
+    <div id="img1">
+        <img src="WhatsApp_Image_2026-06-22_at_15.41.54-removebg-preview.png">
+    </div>
+
+</header>
+
+<div id="botaoC">
+    <button onclick="window.location.href='cadastroEmpresa.html'">
+        + Empresa
+    </button>
+</div>
+
+<table class="tabela" id="tabelaEmpresas">
+    <tr>
+        <th>CNPJ</th>
+        <th>NOME</th>
+        <th>ENDEREÇO</th>
+        <th>TELEFONE</th>
+        <th>DATA DE FUNDAÇÃO</th>
+        <th>ID EMPRESA</th>
+    </tr>
+</table>
+<script src="script.js"></script>
 </body>
 </html>

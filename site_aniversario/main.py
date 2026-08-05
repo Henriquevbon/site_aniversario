@@ -1,7 +1,20 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ==========================
+# MODELOS
+# ==========================
 
 class Endereco(BaseModel):
     logradouro: str
@@ -9,7 +22,8 @@ class Endereco(BaseModel):
     bairro: str
     cidade: str
     estado: str
-    cep: str
+    cep: int
+
 
 class Empresa(BaseModel):
     nome: str
@@ -18,42 +32,140 @@ class Empresa(BaseModel):
     data_fundacao: str
     endereco: Endereco
 
-empresas = []
-
-@app.post("/empresas")
-def cadastrar_empresa(empresa: Empresa):
-    nova_empresa = empresa.model_dump()
-    nova_empresa["id"] = len(empresas) + 1
-    empresas.append(nova_empresa)
-    return nova_empresa
-
-@app.get("/empresas")
-def listar_empresas():
-    return empresas
 
 class Funcionario(BaseModel):
     nome: str
     cpf: str
     email: str
     telefone: str
-    cargo: str
+    data_nascimento: str
     empresa_id: int
 
-funcionarios = []
 
-@app.post("/funcionarios")
-def cadastrar_funcionario(funcionario: Funcionario):
-    novo_funcionario = funcionario.model_dump()
-    novo_funcionario["id"] = len(funcionarios) + 1
+# ==========================
+# DADOS
+# ==========================
 
-    funcionarios.append(novo_funcionario)
+empresas = [
+    {
+        "id": 1,
+        "nome": "Real Time",
+        "cnpj": "00000000",
+        "telefone": "31900000",
+        "data_fundacao": "01/01/2000",
+        "endereco": {
+            "logradouro": "Rua A",
+            "numero": "100",
+            "bairro": "Centro",
+            "cidade": "Belo Horizonte",
+            "estado": "MG",
+            "cep": 30100000
+        }
+    }
+]
 
-    return novo_funcionario
+funcionarios = [
+    {
+        "id": 1,
+        "empresa_id": 1,
+        "nome": "Henrique Vale Bonfim",
+        "cpf": "1000000000",
+        "email": "exemplo@gmail.com",
+        "telefone": "31900001",
+        "data_nascimento": "20/12/2008"
+    }
+]
+
+
+# ==========================
+# EMPRESAS
+# ==========================
+
+@app.get("/empresas")
+def listar_empresas():
+    return empresas
+
+
+@app.post("/empresas")
+def cadastrar_empresa(empresa: Empresa):
+
+    nova_empresa = empresa.model_dump()
+
+    novo_id = 1 if len(empresas) == 0 else empresas[-1]["id"] + 1
+
+    nova_empresa["id"] = novo_id
+
+    empresas.append(nova_empresa)
+
+    return nova_empresa
+
+
+@app.delete("/empresas/{id}")
+def excluir_empresa(id: int):
+
+    for empresa in empresas:
+
+        if empresa["id"] == id:
+
+            empresas.remove(empresa)
+
+            return {"mensagem": "Empresa removida"}
+
+    raise HTTPException(404, "Empresa não encontrada")
+
+
+# ==========================
+# FUNCIONÁRIOS
+# ==========================
+
+@app.get("/funcionarios")
+def listar_funcionarios():
+    return funcionarios
+
 
 @app.get("/empresas/{empresa_id}/funcionarios")
 def listar_funcionarios_empresa(empresa_id: int):
+
     return [
+
         funcionario
+
         for funcionario in funcionarios
+
         if funcionario["empresa_id"] == empresa_id
+
     ]
+
+
+@app.post("/funcionarios")
+def cadastrar_funcionario(funcionario: Funcionario):
+
+    empresa = next(
+        (e for e in empresas if e["id"] == funcionario.empresa_id),
+        None
+    )
+
+    if empresa is None:
+        raise HTTPException(status_code=404, detail="Empresa não encontrada")
+
+    novo = funcionario.model_dump()
+
+    novo["id"] = 1 if len(funcionarios) == 0 else funcionarios[-1]["id"] + 1
+
+    funcionarios.append(novo)
+
+    return novo
+
+
+@app.delete("/funcionarios/{id}")
+def excluir_funcionario(id: int):
+
+    for funcionario in funcionarios:
+
+        if funcionario["id"] == id:
+
+            funcionarios.remove(funcionario)
+
+            return {"mensagem": "Funcionário removido"}
+
+    raise HTTPException(404, "Funcionário não encontrado")

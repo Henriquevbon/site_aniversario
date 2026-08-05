@@ -12,6 +12,7 @@
     display: flex;
     justify-content: space-around;
     font-family: Arial, sans-serif;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
 }
 
 #empresas{
@@ -54,7 +55,13 @@
     width: 40%;
 }
 
-
+#botaoC{
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+}
 
 a{
     text-decoration: none;
