@@ -21,6 +21,10 @@ fetch("http://127.0.0.1:8000/empresas")
             <td>${empresa.telefone}</td>
             <td>${empresa.data_fundacao}</td>
             <td>${empresa.id}</td>
+            <td>
+                <button onclick="editarEmpresa(${empresa.id})">✏️</button>
+                <button onclick="deletarEmpresa(${empresa.id}, '${empresa.nome}')">🗑️</button>
+            </td>
         `;
 
 
@@ -32,3 +36,40 @@ fetch("http://127.0.0.1:8000/empresas")
 .catch(erro => {
     console.log("Erro ao buscar empresas:", erro);
 });
+
+async function deletarEmpresa(id, nome){
+
+    const confirmar = confirm(
+        "Deseja realmente excluir a empresa: " + nome + " ?"
+    );
+
+    if(!confirmar){
+        return;
+    }
+
+    const resposta = await fetch(
+        "http://127.0.0.1:8000/empresas/" + id,
+        {
+            method: "DELETE"
+        }
+    );
+
+    if(resposta.ok){
+
+        alert("Empresa excluída com sucesso!");
+
+        location.reload();
+
+    }else{
+
+        alert("Erro ao excluir empresa.");
+
+    }
+
+}
+
+function editarEmpresa(id){
+
+    window.location.href = "cadastroEmpresa.html?id=" + id;
+
+}

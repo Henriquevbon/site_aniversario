@@ -113,6 +113,22 @@ def excluir_empresa(id: int):
 
     raise HTTPException(404, "Empresa não encontrada")
 
+@app.put("/empresas/{id}")
+def atualizar_empresa(id: int, empresa: Empresa):
+
+    for e in empresas:
+
+        if e["id"] == id:
+
+            e["nome"] = empresa.nome
+            e["cnpj"] = empresa.cnpj
+            e["telefone"] = empresa.telefone
+            e["data_fundacao"] = empresa.data_fundacao
+            e["endereco"] = empresa.endereco.model_dump()
+
+            return {"mensagem": "Empresa atualizada com sucesso"}
+
+    raise HTTPException(404, "Empresa não encontrada")
 
 # ==========================
 # FUNCIONÁRIOS
@@ -144,7 +160,7 @@ def cadastrar_funcionario(funcionario: Funcionario):
         (e for e in empresas if e["id"] == funcionario.empresa_id),
         None
     )
-
+    
     if empresa is None:
         raise HTTPException(status_code=404, detail="Empresa não encontrada")
 
@@ -167,5 +183,23 @@ def excluir_funcionario(id: int):
             funcionarios.remove(funcionario)
 
             return {"mensagem": "Funcionário removido"}
+
+    raise HTTPException(404, "Funcionário não encontrado")
+
+@app.put("/funcionarios/{cpf}")
+def atualizar_funcionario(cpf: str, funcionario: Funcionario):
+
+    for f in funcionarios:
+
+        if f["cpf"] == cpf:
+
+            f["nome"] = funcionario.nome
+            f["cpf"] = funcionario.cpf
+            f["email"] = funcionario.email
+            f["telefone"] = funcionario.telefone
+            f["data_nascimento"] = funcionario.data_nascimento
+            f["empresa_id"] = funcionario.empresa_id
+
+            return {"mensagem": "Funcionário atualizado com sucesso"}
 
     raise HTTPException(404, "Funcionário não encontrado")
