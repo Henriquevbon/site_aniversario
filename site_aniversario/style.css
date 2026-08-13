@@ -56,11 +56,38 @@
 }
 
 #botaoC{
-    height: 50px;
+    height: 80px;
     width: 100%;
     display: flex;
     align-items: center;
     padding: 15px;
+    box-sizing: border-box;
+}
+
+#botaoC button{
+    height: auto;
+    width: auto;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2196f3, #0066cc);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 102, 204, 0.3);
+    transition: 0.3s ease;
+}
+
+#botaoC button:hover{
+    background: linear-gradient(135deg, #0066cc, #004999);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0, 102, 204, 0.4);
+}
+
+#botaoC button:active{
+    transform: translateY(0);
+    box-shadow: 0 3px 7px rgba(0, 102, 204, 0.3);
 }
 
 a{
